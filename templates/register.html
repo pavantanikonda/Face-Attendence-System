@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Face - Attendance System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f4f6f9; }
+        .sidebar { height: 100vh; background-color: #212529; color: white; padding-top: 20px; position: fixed; width: 250px; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 12px 20px; }
+        .sidebar a:hover { background-color: #343a40; border-radius: 5px; }
+        .main-content { margin-left: 260px; padding: 20px; }
+        .card { border-radius: 12px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-register { background-color: #28a745; color: white; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h5 class="text-center mb-4">Menu</h5>
+        <a href="/"><i class="fas fa-home me-2"></i> Dashboard</a>
+        <a href="/register"><i class="fas fa-user-plus me-2"></i> Register Face</a>
+        <a href="/attendance"><i class="fas fa-clipboard-list me-2"></i> View Attendance</a>
+    </div>
+
+    <div class="main-content">
+        <div class="container-fluid">
+            <h2 class="mb-4">Register New Staff</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card p-4">
+                        <form action="/register_face" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" name="staff_name" class="form-control" placeholder="Enter Staff Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Staff ID / Roll No.</label>
+                                <input type="text" name="staff_id" class="form-control" placeholder="e.g. 22C91A0501" required>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i> 
+                                Clicking "Capture" will open your camera. Please look directly at the lens.
+                            </div>
+
+                            <button type="submit" class="btn btn-register w-100 p-2">
+                                <i class="fas fa-camera me-2"></i> Start Face Capture
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card p-4 bg-light">
+                        <h5>Instructions</h5>
+                        <ul class="small mt-3">
+                            <li>Ensure good lighting on your face.</li>
+                            <li>Remove glasses or masks for better accuracy.</li>
+                            <li>The system will take 5-10 photos to train the model.</li>
+                            <li>Stay still until the window closes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

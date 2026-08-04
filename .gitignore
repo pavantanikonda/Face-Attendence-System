@@ -1,0 +1,4 @@
+oracleJdk-26/
+*.pkl
+venv/
+_pycache_/
